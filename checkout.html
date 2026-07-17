@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán | FashionHub</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">FASHION<span>HUB</span></div>
+    </nav>
+
+    <main class="wishlist-container checkout-page">
+        <h2 class="wishlist-header">Thông tin <span>Thanh toán</span></h2>
+
+        <div class="checkout-wrapper">
+            <div class="checkout-form">
+                <h3>Thông tin giao hàng</h3>
+                <p class="checkout-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Họ tên, email lấy từ tài khoản đăng nhập. Địa chỉ giao hàng chỉ cần lưu một lần.
+                </p>
+
+                <form id="form-checkout" class="checkout-form-fields" novalidate>
+                    <div class="checkout-field">
+                        <label for="checkout-name">Họ và tên</label>
+                        <input type="text" id="checkout-name" name="name" readonly class="checkout-input checkout-input--readonly" autocomplete="name">
+                    </div>
+                    <div class="checkout-field">
+                        <label for="checkout-phone">Số điện thoại</label>
+                        <input type="tel" id="checkout-phone" name="phone" required class="checkout-input" autocomplete="tel" placeholder="Số điện thoại nhận hàng">
+                    </div>
+                    <div class="checkout-field">
+                        <label for="checkout-email">Email</label>
+                        <input type="email" id="checkout-email" name="email" readonly class="checkout-input checkout-input--readonly" autocomplete="email">
+                    </div>
+
+                    <div class="checkout-field checkout-field--address">
+                        <label>Địa chỉ nhận hàng</label>
+
+                        <div id="address-saved-view" class="address-saved-view" hidden>
+                            <div class="address-saved-card">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <p id="address-saved-text"></p>
+                            </div>
+                            <button type="button" class="btn-address-action btn-address-edit" id="btn-address-edit">
+                                <i class="fa-solid fa-pen"></i> Chỉnh sửa
+                            </button>
+                        </div>
+
+                        <div id="address-edit-view" class="address-edit-view">
+                            <textarea id="checkout-address" name="address" rows="4" class="checkout-textarea"
+                                placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."></textarea>
+                            <div class="address-edit-actions">
+                                <button type="button" class="btn-address-action btn-address-save" id="btn-address-save">
+                                    <i class="fa-solid fa-floppy-disk"></i> LƯU
+                                </button>
+                                <button type="button" class="btn-address-action btn-address-cancel" id="btn-address-cancel" hidden>
+                                    Huỷ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="checkout-pay-title">Phương thức thanh toán</h3>
+                    <div class="checkout-pay-options">
+                        <label class="checkout-pay-label">
+                            <input type="radio" name="pay" value="cod" checked> COD (Tiền mặt)
+                        </label>
+                        <label class="checkout-pay-label">
+                            <input type="radio" name="pay" value="transfer"> Chuyển khoản
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+            <div class="order-summary">
+                <h3>Đơn hàng của bạn</h3>
+                <p id="checkout-db-note" class="checkout-db-note" hidden>
+                    <i class="fa-solid fa-database"></i> Giá và tồn kho đồng bộ từ hệ thống (admin / MySQL)
+                </p>
+                <div id="checkout-items" class="checkout-items-list"></div>
+                <div class="checkout-total-row">
+                    <span>Tổng tiền:</span>
+                    <span id="checkout-total">0đ</span>
+                </div>
+                <button type="submit" form="form-checkout" class="btn-buy-now checkout-submit-btn">XÁC NHẬN ĐẶT HÀNG</button>
+                <p style="text-align:center;margin-top:14px;font-size:13px;">
+                    <a href="my-orders.html" style="color:#ee4d2d;">Theo dõi đơn hàng của tôi</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="./data.js"></script>
+    <script src="./user-data.js"></script>
+    <script src="./notify.js"></script>
+    <script src="./checkout.js"></script>
+</body>
+</html>

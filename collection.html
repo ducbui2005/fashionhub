@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Sưu Tập | FashionHub</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notify.css">
+    <link rel="stylesheet" href="./auth-modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .collections-summary {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin: -8px 0 24px;
+        }
+        .collection-count {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        @media (min-width: 992px) {
+            .collections-grid { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">FASHION<span>HUB</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="product.html">Sản phẩm</a></li>
+            <li><a href="collection.html" class="active">Bộ sưu tập</a></li>
+            <li><a href="my-orders.html">Đơn hàng</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="wishlist.html" style="position:relative;color:inherit;text-decoration:none;margin-right:10px;">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-badge" style="position:absolute;top:-8px;right:-8px;background:#ee4d2d;color:#fff;font-size:9px;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;">0</span>
+            </a>
+            <a href="cart.html" style="position:relative;color:inherit;text-decoration:none;margin-right:10px;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" style="position:absolute;top:-8px;right:-8px;background:#ee4d2d;color:#fff;font-size:9px;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;">0</span>
+            </a>
+            <div id="auth-nav-area">
+                <i class="fa-regular fa-user" id="login-btn"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wishlist-container">
+        <h2 class="wishlist-header">Khám Phá <span>Bộ Sưu Tập</span></h2>
+        <p class="collections-summary" id="collections-summary">Đang tải...</p>
+        <div class="collections-grid" id="collections-grid"></div>
+    </main>
+
+    <div class="modal-overlay" id="auth-modal-overlay" onclick="AuthModal.closeOnBg(event)">
+        <div class="auth-box">
+            <button class="auth-close" onclick="AuthModal.close()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="auth-header">
+                <button class="auth-tab active" id="auth-tab-login" onclick="AuthModal.switchTab('login')">Đăng nhập</button>
+                <button class="auth-tab" id="auth-tab-register" onclick="AuthModal.switchTab('register')">Đăng ký</button>
+                <div class="auth-tab-slider" id="auth-tab-slider"></div>
+            </div>
+            <div class="auth-body">
+                <div class="auth-msg" id="auth-msg"><i class="fa-solid fa-circle-info"></i><span id="auth-msg-text"></span></div>
+                <form class="auth-form active" id="auth-form-login" onsubmit="AuthModal.login(event)" novalidate>
+                    <div class="auth-greeting">
+                        <h2>Chào mừng trở lại 👋</h2>
+                        <p>Đăng nhập để tiếp tục mua sắm</p>
+                    </div>
+                    <div class="auth-field">
+                        <input type="email" id="auth-login-email" placeholder="Email của bạn" required>
+                        <i class="fa-regular fa-envelope field-icon"></i>
+                    </div>
+                    <div class="auth-field">
+                        <input type="password" id="auth-login-pass" placeholder="Mật khẩu" required>
+                        <i class="fa-solid fa-lock field-icon"></i>
+                        <i class="fa-regular fa-eye eye-toggle" onclick="AuthModal.togglePass('auth-login-pass', this)"></i>
+                    </div>
+                    <button type="submit" class="auth-submit" id="btn-login-submit">ĐĂNG NHẬP</button>
+                    <div class="auth-switch">Chưa có tài khoản? <span onclick="AuthModal.switchTab('register')">Đăng ký ngay</span></div>
+                </form>
+                <form class="auth-form" id="auth-form-register" onsubmit="AuthModal.register(event)" novalidate>
+                    <div class="auth-greeting">
+                        <h2>Tạo tài khoản mới ✨</h2>
+                        <p>Đăng ký để nhận ưu đãi dành riêng</p>
+                    </div>
+                    <div class="auth-field">
+                        <input type="text" id="auth-reg-name" placeholder="Họ và tên" required>
+                        <i class="fa-regular fa-user field-icon"></i>
+                    </div>
+                    <div class="auth-field">
+                        <input type="email" id="auth-reg-email" placeholder="Email" required>
+                        <i class="fa-regular fa-envelope field-icon"></i>
+                    </div>
+                    <div class="auth-field">
+                        <input type="tel" id="auth-reg-phone" placeholder="Số điện thoại (tuỳ chọn)">
+                        <i class="fa-solid fa-phone field-icon"></i>
+                    </div>
+                    <div class="auth-field">
+                        <input type="password" id="auth-reg-pass" placeholder="Mật khẩu (tối thiểu 6 ký tự)" required minlength="6">
+                        <i class="fa-solid fa-lock field-icon"></i>
+                        <i class="fa-regular fa-eye eye-toggle" onclick="AuthModal.togglePass('auth-reg-pass', this)"></i>
+                    </div>
+                    <button type="submit" class="auth-submit" id="btn-register-submit">TẠO TÀI KHOẢN</button>
+                    <div class="auth-switch">Đã có tài khoản? <span onclick="AuthModal.switchTab('login')">Đăng nhập</span></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./user-data.js"></script>
+    <script src="./notify.js"></script>
+    <script src="./auth-admin.js"></script>
+    <script src="./auth-modal.js"></script>
+    <script src="./collection.js"></script>
+</body>
+</html>

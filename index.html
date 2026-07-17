@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store | Modern E-commerce</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./notify.css">
+    <link rel="stylesheet" href="./auth-modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen">
+    <div class="loader-content">
+        <div class="logo-loader">FASHION<span>HUB</span></div>
+        <div class="loading-bar">
+            <div class="progress"></div>
+        </div>
+    </div>
+</div>
+   <nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">FASHION<span>HUB</span></div>
+    <ul class="nav-links">
+        <li><a href="./index.html" class="active">Trang chủ</a></li>
+        <li><a href="./product.html">Sản phẩm</a></li>
+        <li><a href="./collection.html">Bộ sưu tập</a></li>
+        <li><a href="./my-orders.html">Đơn hàng</a></li>
+    </ul>
+    <div class="nav-icons">
+        <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <div id="search-suggestions" class="search-suggestions"></div>
+        </div>
+
+        <div class="nav-item-wrapper">
+            <a href="wishlist.html">
+                <i class="fa-regular fa-heart" id="wishlist-icon"></i>
+                <span class="wishlist-badge">0</span>
+            </a>
+            <div class="nav-dropdown" id="mini-wishlist">
+                <div class="nav-dropdown-header">
+                    <span>Yêu thích</span>
+                    <a href="wishlist.html">Xem tất cả</a>
+                </div>
+                <div class="nav-dropdown-body">
+                    <div class="empty-msg">
+                        <i class="fa-regular fa-heart"></i>
+                        Chưa có sản phẩm yêu thích
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-item-wrapper">
+            <a href="cart.html">
+                <i class="fa-solid fa-cart-shopping" id="cart-icon"></i>
+                <span class="cart-badge">0</span>
+            </a>
+            <div class="nav-dropdown" id="mini-cart">
+                <div class="nav-dropdown-header">
+                    <span>Giỏ hàng</span>
+                    <a href="cart.html">Xem giỏ</a>
+                </div>
+                <div class="nav-dropdown-body">
+                    <div class="empty-msg">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Giỏ hàng đang trống
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="auth-nav-area">
+            <i class="fa-regular fa-user" id="login-btn"></i>
+        </div>
+    </div>
+</nav>
+    <div class="slider-container">
+        <div class="slider-wrapper" id="slider-wrapper">
+            <div class="slide">
+                <img src="https://wallpaperaccess.com/full/10861085.png" alt="Summer Collection">
+            </div>
+            <div class="slide">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/026/951/412/small_2x/men-suit-for-business-working-concept-businessman-suit-background-generative-ai-free-photo.jpeg" alt="Formal Collection">
+            </div>
+            <div class="slide">
+                <img src="https://t4.ftcdn.net/jpg/05/96/62/65/360_F_596626503_jrzjZNYStDexiWxQFqO7oCh6M8PdMlJs.jpg" alt="Street Style">
+            </div>
+        </div>
+
+        <!-- Chữ cố định — không trôi theo ảnh -->
+        <div class="slide-content slide-content--static">
+            <h2>NEW ARRIVALS 2026</h2>
+            <p>Khám phá phong cách thời trang dẫn đầu xu hướng.</p>
+            <a href="product.html" class="btn-shop-now">MUA NGAY</a>
+        </div>
+
+        <button type="button" class="prev" onclick="changeSlide(-1)" aria-label="Slide trước">&#10094;</button>
+        <button type="button" class="next" onclick="changeSlide(1)" aria-label="Slide sau">&#10095;</button>
+    </div>
+
+    <main class="home-main">
+        <!-- Cam kết -->
+        <section class="home-section home-commitments" id="cam-ket">
+            <div class="home-section-inner">
+                <h2 class="home-section-title">Cam kết của <span>FashionHub</span></h2>
+                <p class="home-section-lead">Mua sắm an tâm với dịch vụ chuẩn chỉnh từ chọn mẫu đến giao hàng.</p>
+                <div class="commitment-grid">
+                    <article class="commitment-card">
+                        <i class="fa-solid fa-certificate"></i>
+                        <h3>Hàng chính hãng</h3>
+                        <p>Sản phẩm có nguồn gốc rõ ràng, đúng mô tả trên website.</p>
+                    </article>
+                    <article class="commitment-card">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <h3>Giao hàng nhanh</h3>
+                        <p>Xử lý đơn trong 24h; giao nội thành 1–3 ngày, tỉnh xa 3–7 ngày.</p>
+                    </article>
+                    <article class="commitment-card">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <h3>Đổi trả 7 ngày</h3>
+                        <p>Hỗ trợ đổi size hoặc trả hàng nếu lỗi từ nhà cung cấp.</p>
+                    </article>
+                    <article class="commitment-card">
+                        <i class="fa-solid fa-headset"></i>
+                        <h3>Hỗ trợ 8h–22h</h3>
+                        <p>Đội ngũ tư vấn qua hotline, email và mạng xã hội mỗi ngày.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Về chúng tôi -->
+        <section class="home-section home-about" id="ve-chung-toi">
+            <div class="home-section-inner home-about-grid">
+                <div class="home-about-text">
+                    <span class="home-eyebrow">Về chúng tôi</span>
+                    <h2 class="home-section-title">FashionHub — Khoác lên phong cách của bạn</h2>
+                    <p>FashionHub ra đời với sứ mệnh mang thời trang nam hiện đại đến gần hơn với mọi khách hàng: từ áo sơ mi công sở, streetwear đến phụ kiện cao cấp. Chúng tôi chọn lọc từng mẫu theo xu hướng, chất lượng vải và trải nghiệm mặc thực tế.</p>
+                    <p>Đội ngũ thiết kế và mua hàng cập nhật bộ sưu tập theo mùa, đảm bảo bạn luôn có lựa chọn mới khi ghé thăm cửa hàng online.</p>
+                    <ul class="home-about-stats">
+                        <li><strong>500+</strong><span>Mẫu thiết kế</span></li>
+                        <li><strong>50K+</strong><span>Khách hàng</span></li>
+                        <li><strong>4.8</strong><span>Đánh giá trung bình</span></li>
+                    </ul>
+                    <a href="product.html" class="btn-shop-now home-cta-btn">Khám phá sản phẩm</a>
+                </div>
+                <div class="home-about-visual">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80" alt="FashionHub store concept">
+                </div>
+            </div>
+        </section>
+
+        <!-- Nhãn hàng đối tác -->
+        <section class="home-section home-brands" id="nhan-hang">
+            <div class="home-section-inner">
+                <h2 class="home-section-title">Nhãn hàng &amp; đối tác</h2>
+                <p class="home-section-lead">Hợp tác cùng các thương hiệu và xưởng may uy tín trong nước và quốc tế.</p>
+                <div class="brands-grid">
+                    <article class="brand-card">
+                        <div class="brand-logo">ROUTINE</div>
+                        <p>Thời trang nam công sở, phom chuẩn Việt Nam.</p>
+                    </article>
+                    <article class="brand-card">
+                        <div class="brand-logo">COOLMATE</div>
+                        <p>Đồ basic, thể thao thoáng mát, bền màu.</p>
+                    </article>
+                    <article class="brand-card">
+                        <div class="brand-logo">YODY</div>
+                        <p>Phong cách trẻ trung, giá tốt mỗi mùa.</p>
+                    </article>
+                    <article class="brand-card">
+                        <div class="brand-logo">ACFC</div>
+                        <p>Phân phối thương hiệu quốc tế chính hãng.</p>
+                    </article>
+                    <article class="brand-card">
+                        <div class="brand-logo">LOCAL ST.</div>
+                        <p>Streetwear độc quyền tại FashionHub.</p>
+                    </article>
+                    <article class="brand-card">
+                        <div class="brand-logo">ATINO</div>
+                        <p>Áo khoác, denim và phụ kiện nam.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Điều khoản & chính sách -->
+        <section class="home-section home-policies" id="dieu-khoan">
+            <div class="home-section-inner">
+                <h2 class="home-section-title">Điều khoản &amp; chính sách</h2>
+                <div class="policies-grid">
+                    <article class="policy-card" id="dieu-khoan-mua-hang">
+                        <h3><i class="fa-solid fa-file-contract"></i> Điều khoản mua hàng</h3>
+                        <p>Giá hiển thị đã gồm VAT (nếu có). Đơn hàng có hiệu lực sau khi xác nhận qua email/SMS. Khách hàng cung cấp thông tin giao hàng chính xác; FashionHub không chịu trách nhiệm nếu giao sai do thông tin sai lệch.</p>
+                    </article>
+                    <article class="policy-card" id="chinh-sach-doi-tra">
+                        <h3><i class="fa-solid fa-box-open"></i> Chính sách đổi trả</h3>
+                        <p>Trong 7 ngày kể từ nhận hàng, sản phẩm còn nguyên tem, chưa qua sử dụng được đổi size hoặc trả với lỗi từ shop. Chi phí vận chuyển đổi trả do lỗi shop sẽ được hoàn lại.</p>
+                    </article>
+                    <article class="policy-card" id="bao-mat">
+                        <h3><i class="fa-solid fa-shield-halved"></i> Bảo mật thông tin</h3>
+                        <p>Thông tin tài khoản, đơn hàng được mã hóa và chỉ dùng cho mục đích xử lý đơn, chăm sóc khách hàng. Không chia sẻ cho bên thứ ba khi chưa có sự đồng ý của bạn.</p>
+                    </article>
+                    <article class="policy-card" id="thanh-toan">
+                        <h3><i class="fa-solid fa-credit-card"></i> Thanh toán</h3>
+                        <p>Hỗ trợ COD (tiền mặt khi nhận) và chuyển khoản ngân hàng. Đơn chuyển khoản được xử lý sau khi xác nhận đủ số tiền.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-col footer-brand">
+                <div class="footer-logo">FASHION<span>HUB</span></div>
+                <p>Thời trang nam hiện đại — chất lượng, bền vững, giá hợp lý.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Mua sắm</h4>
+                <ul>
+                    <li><a href="product.html">Sản phẩm</a></li>
+                    <li><a href="collection.html">Bộ sưu tập</a></li>
+                    <li><a href="product.html">Sản phẩm mới</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Thông tin</h4>
+                <ul>
+                    <li><a href="#ve-chung-toi">Về chúng tôi</a></li>
+                    <li><a href="#cam-ket">Cam kết</a></li>
+                    <li><a href="#nhan-hang">Nhãn hàng</a></li>
+                    <li><a href="#dieu-khoan">Điều khoản</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Nguyễn Huệ, Q.1, TP.HCM</li>
+                    <li><i class="fa-solid fa-phone"></i> 1900 636 436</li>
+                    <li><i class="fa-regular fa-envelope"></i> support@fashionhub.vn</li>
+                    <li><i class="fa-regular fa-clock"></i> 8:00 – 22:00 (T2–CN)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <p>&copy; 2026 FashionHub. Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="auth-modal-overlay" onclick="AuthModal.closeOnBg(event)">
+    <div class="auth-box">
+        <button class="auth-close" onclick="AuthModal.close()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="auth-header">
+            <button class="auth-tab active" id="auth-tab-login" onclick="AuthModal.switchTab('login')">Đăng nhập</button>
+            <button class="auth-tab" id="auth-tab-register" onclick="AuthModal.switchTab('register')">Đăng ký</button>
+            <div class="auth-tab-slider" id="auth-tab-slider"></div>
+        </div>
+        <div class="auth-body">
+            <div class="auth-msg" id="auth-msg">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="auth-msg-text"></span>
+            </div>
+            <form class="auth-form active" id="auth-form-login" onsubmit="AuthModal.login(event)" novalidate>
+                <div class="auth-greeting">
+                    <h2>Chào mừng trở lại 👋</h2>
+                    <p>Đăng nhập để tiếp tục mua sắm cùng FashionHub</p>
+                </div>
+                <div class="auth-field">
+                    <input type="email" id="auth-login-email" placeholder="Email của bạn" required autocomplete="email">
+                    <i class="fa-regular fa-envelope field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="password" id="auth-login-pass" placeholder="Mật khẩu" required autocomplete="current-password">
+                    <i class="fa-solid fa-lock field-icon"></i>
+                    <i class="fa-regular fa-eye eye-toggle" onclick="AuthModal.togglePass('auth-login-pass', this)"></i>
+                </div>
+                <div class="auth-extras">
+                    <span class="auth-forgot">Quên mật khẩu?</span>
+                </div>
+                <button type="submit" class="auth-submit" id="btn-login-submit">ĐĂNG NHẬP</button>
+                <div class="auth-divider">hoặc tiếp tục với</div>
+                <div class="auth-socials">
+                    <button type="button" class="auth-social-btn">
+                        <img src="https://www.google.com/favicon.ico" width="16" alt="Google"> Google
+                    </button>
+                    <button type="button" class="auth-social-btn">
+                        <i class="fa-brands fa-facebook" style="color:#1877f2;font-size:16px;"></i> Facebook
+                    </button>
+                </div>
+                <div class="auth-switch">
+                    Chưa có tài khoản? <span onclick="AuthModal.switchTab('register')">Đăng ký ngay</span>
+                </div>
+            </form>
+            <form class="auth-form" id="auth-form-register" onsubmit="AuthModal.register(event)" novalidate>
+                <div class="auth-greeting">
+                    <h2>Tạo tài khoản mới ✨</h2>
+                    <p>Đăng ký để nhận ưu đãi dành riêng cho thành viên</p>
+                </div>
+                <div class="auth-field">
+                    <input type="text" id="auth-reg-name" placeholder="Họ và tên" required autocomplete="name">
+                    <i class="fa-regular fa-user field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="email" id="auth-reg-email" placeholder="Email" required autocomplete="email">
+                    <i class="fa-regular fa-envelope field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="tel" id="auth-reg-phone" placeholder="Số điện thoại (tuỳ chọn)" autocomplete="tel">
+                    <i class="fa-solid fa-phone field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="password" id="auth-reg-pass" placeholder="Mật khẩu (tối thiểu 6 ký tự)" required minlength="6" autocomplete="new-password">
+                    <i class="fa-solid fa-lock field-icon"></i>
+                    <i class="fa-regular fa-eye eye-toggle" onclick="AuthModal.togglePass('auth-reg-pass', this)"></i>
+                </div>
+                <button type="submit" class="auth-submit" id="btn-register-submit">TẠO TÀI KHOẢN</button>
+                <div class="auth-switch">
+                    Đã có tài khoản? <span onclick="AuthModal.switchTab('login')">Đăng nhập</span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+    <script src="./data.js"></script>
+    <script src="./user-data.js"></script>
+    <script src="./notify.js"></script>
+    <script src="./auth-admin.js"></script>
+    <script src="./auth-modal.js"></script>
+    <script src="./home.js"></script>
+    <script src="./navbar-dropdown.js"></script>
+</body>
+</html>

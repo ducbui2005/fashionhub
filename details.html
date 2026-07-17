@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm | FashionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./notify.css">
+    <link rel="stylesheet" href="./auth-modal.css">
+    <link rel="stylesheet" href="./product-image-zoom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f8f6f3; font-family: 'DM Sans', sans-serif; color: #1a1a1a; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 6%; background: #fff;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 1px 0 #eee;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 22px; cursor: pointer; }
+        .logo span { color: #ee4d2d; }
+        .nav-links { display: flex; list-style: none; gap: 28px; }
+        .nav-links a { text-decoration: none; color: #444; font-size: 14px; font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; }
+        .nav-links a:hover { color: #ee4d2d; }
+        .nav-icons { display: flex; gap: 22px; align-items: center; }
+        .nav-icon-btn {
+            position: relative; text-decoration: none; color: #1a1a1a;
+            font-size: 19px; transition: color 0.2s;
+        }
+        .nav-icon-btn:hover { color: #ee4d2d; }
+        .badge {
+            position: absolute; top: -8px; right: -8px;
+            background: #ee4d2d; color: #fff;
+            font-size: 9px; font-weight: 700;
+            width: 17px; height: 17px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .btn-login-nav {
+            padding: 8px 20px; background: #1a1a1a; color: #fff;
+            border: none; border-radius: 6px; font-size: 13px;
+            font-weight: 600; cursor: pointer; transition: background 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-login-nav:hover { background: #ee4d2d; }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            padding: 16px 6%; font-size: 13px; color: #888;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .breadcrumb a { color: #888; text-decoration: none; }
+        .breadcrumb a:hover { color: #ee4d2d; }
+        .breadcrumb span { color: #1a1a1a; font-weight: 500; }
+
+        /* ===== PRODUCT DETAIL LAYOUT ===== */
+        .detail-page { max-width: 1200px; margin: 0 auto; padding: 0 6% 60px; }
+
+        .detail-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; background: #fff;
+            border-radius: 20px; padding: 40px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+        }
+
+        /* ===== LEFT: IMAGE ===== */
+        .detail-img-section { position: relative; }
+
+        .main-img-wrapper {
+            border-radius: 16px; overflow: hidden;
+            background: #f5f5f5; aspect-ratio: 4/5;
+            position: relative;
+        }
+        .main-img-wrapper img {
+            width: 100%; height: 100%;
+            object-fit: cover; transition: transform 0.35s ease;
+            pointer-events: none;
+        }
+        .main-img-wrapper--zoomable:hover img { transform: scale(1.03); }
+
+        .img-badge {
+            position: absolute; top: 16px; left: 16px;
+            background: #ee4d2d; color: #fff;
+            font-size: 11px; font-weight: 700;
+            padding: 5px 12px; border-radius: 20px;
+            letter-spacing: 0.5px; z-index: 2;
+        }
+
+        /* Thumbnail strip */
+        .thumb-strip {
+            display: flex; gap: 10px; margin-top: 14px;
+        }
+        .thumb {
+            width: 72px; height: 72px; border-radius: 10px;
+            overflow: hidden; cursor: pointer; border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .thumb.active { border-color: #ee4d2d; }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ===== RIGHT: INFO ===== */
+        .detail-info { display: flex; flex-direction: column; gap: 22px; padding-top: 4px; }
+
+        .product-tag {
+            font-size: 11px; font-weight: 700; letter-spacing: 2px;
+            color: #ee4d2d; text-transform: uppercase;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem; line-height: 1.2; color: #1a1a1a;
+        }
+
+        /* Rating */
+        .rating-row {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .stars { color: #f5a623; font-size: 14px; display: flex; gap: 2px; }
+        .rating-count { font-size: 13px; color: #888; }
+        .sold-count {
+            font-size: 13px; color: #888;
+            padding-left: 12px; border-left: 1px solid #ddd;
+        }
+
+        /* Price */
+        .price-section {
+            background: linear-gradient(135deg, #fff8f7 0%, #fff3f0 100%);
+            border: 1px solid #fde8e4; border-radius: 12px;
+            padding: 18px 20px;
+        }
+        .price-main {
+            font-size: 2.2rem; font-weight: 700;
+            color: #ee4d2d; font-family: 'DM Sans', sans-serif;
+        }
+        .price-original {
+            font-size: 15px; color: #bbb;
+            text-decoration: line-through; margin-left: 10px;
+        }
+        .price-save {
+            display: inline-block; margin-top: 6px;
+            background: #ee4d2d; color: #fff;
+            font-size: 11px; font-weight: 700;
+            padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px;
+        }
+
+        /* Size Selector */
+        .section-label {
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 0.5px; color: #1a1a1a;
+            margin-bottom: 10px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .size-guide-link {
+            font-size: 12px; color: #888; font-weight: 400;
+            cursor: pointer; text-decoration: underline;
+            text-decoration-style: dashed;
+        }
+        .size-guide-link:hover { color: #ee4d2d; }
+
+        .sizes-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .size-btn {
+            width: 54px; height: 54px; border-radius: 10px;
+            border: 1.5px solid #e0e0e0; background: #fff;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; position: relative;
+            color: #333; font-family: 'DM Sans', sans-serif;
+        }
+        .size-btn:hover { border-color: #ee4d2d; color: #ee4d2d; }
+        .size-btn.active {
+            border-color: #ee4d2d; background: #ee4d2d;
+            color: #fff; box-shadow: 0 4px 12px rgba(238,77,45,0.3);
+        }
+        .size-btn.out-of-stock {
+            background: #f9f9f9; color: #ccc; cursor: not-allowed;
+        }
+        .size-btn.out-of-stock::after {
+            content: ''; position: absolute;
+            top: 50%; left: 10%; right: 10%;
+            height: 1px; background: #ddd;
+            transform: rotate(-30deg);
+        }
+        .size-btn.low-stock {
+            border-color: #ffa502;
+            color: #e67e22;
+        }
+        #stock-remaining.low { color: #e67e22 !important; }
+        #stock-remaining.out { color: #ee4d2d !important; }
+
+        /* Size guide popup */
+        .size-guide-popup {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); z-index: 500;
+            justify-content: center; align-items: center;
+        }
+        .size-guide-popup.open { display: flex; }
+        .size-guide-box {
+            background: #fff; border-radius: 16px;
+            padding: 30px; max-width: 500px; width: 90%;
+            position: relative;
+        }
+        .size-guide-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; margin-bottom: 20px;
+        }
+        .size-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .size-table th, .size-table td {
+            padding: 10px 14px; text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .size-table th { background: #f8f6f3; font-weight: 700; color: #1a1a1a; }
+        .size-table td { color: #555; }
+        .close-popup {
+            position: absolute; top: 16px; right: 16px;
+            background: none; border: none; font-size: 20px;
+            cursor: pointer; color: #888;
+        }
+
+        /* Quantity */
+        .qty-row { display: flex; align-items: center; gap: 16px; }
+        .qty-label { font-size: 13px; font-weight: 700; color: #1a1a1a; }
+        .qty-control {
+            display: flex; align-items: center;
+            border: 1.5px solid #e0e0e0; border-radius: 10px;
+            overflow: hidden;
+        }
+        .qty-btn {
+            width: 40px; height: 40px; border: none; background: #f8f6f3;
+            font-size: 18px; cursor: pointer; transition: background 0.15s;
+            color: #555; display: flex; align-items: center; justify-content: center;
+        }
+        .qty-btn:hover { background: #f0efec; color: #ee4d2d; }
+        .qty-num {
+            width: 50px; text-align: center; font-size: 15px;
+            font-weight: 600; border: none; outline: none;
+            font-family: 'DM Sans', sans-serif; background: #fff;
+        }
+
+        /* Action Buttons */
+        .action-row { display: flex; gap: 12px; }
+
+        .btn-cart {
+            flex: 1; padding: 16px 20px;
+            background: #fff; color: #ee4d2d;
+            border: 2px solid #ee4d2d; border-radius: 12px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center;
+            justify-content: center; gap: 8px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-cart:hover {
+            background: rgba(238,77,45,0.05);
+            transform: translateY(-1px);
+        }
+        .btn-cart:active { transform: translateY(0); }
+
+        .btn-buynow {
+            flex: 1.2; padding: 16px 20px;
+            background: linear-gradient(135deg, #ee4d2d, #ff6b4a);
+            color: #fff; border: none; border-radius: 12px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center;
+            justify-content: center; gap: 8px;
+            box-shadow: 0 6px 20px rgba(238,77,45,0.35);
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-buynow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(238,77,45,0.45);
+        }
+        .btn-buynow:active { transform: translateY(0); }
+
+        /* Trust badges */
+        .trust-badges {
+            display: flex; gap: 20px; flex-wrap: wrap;
+            padding-top: 16px; border-top: 1px solid #f0f0f0;
+        }
+        .badge-item {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: #666;
+        }
+        .badge-item i { color: #ee4d2d; font-size: 16px; }
+
+        /* Description tabs */
+        .tabs-section { margin-top: 40px; }
+        .tab-buttons { display: flex; border-bottom: 2px solid #f0f0f0; margin-bottom: 24px; }
+        .tab-btn {
+            padding: 12px 24px; border: none; background: none;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            color: #888; position: relative; transition: color 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .tab-btn.active { color: #ee4d2d; }
+        .tab-btn.active::after {
+            content: ''; position: absolute;
+            bottom: -2px; left: 0; right: 0;
+            height: 2px; background: #ee4d2d;
+        }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .desc-text { font-size: 14px; line-height: 1.8; color: #555; }
+        .desc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .desc-list li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 14px; color: #555;
+        }
+        .desc-list li i { color: #ee4d2d; margin-top: 2px; flex-shrink: 0; }
+
+        /* Reviews */
+        .review-summary {
+            display: flex; gap: 30px; align-items: center;
+            background: #f8f6f3; border-radius: 12px; padding: 24px;
+            margin-bottom: 24px;
+        }
+        .review-big { text-align: center; }
+        .review-big .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; color: #1a1a1a;
+        }
+        .review-big .stars-lg { color: #f5a623; font-size: 18px; margin: 6px 0; }
+        .review-big p { font-size: 12px; color: #888; }
+        .rating-bars { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #888; }
+        .bar-track { flex: 1; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; }
+        .bar-fill { height: 100%; background: #f5a623; border-radius: 3px; }
+        .review-card {
+            padding: 18px; background: #f8f6f3; border-radius: 12px; margin-bottom: 14px;
+        }
+        .reviewer-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .reviewer-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, #ee4d2d, #ff9a3c);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 14px; font-weight: 700;
+        }
+        .reviewer-name { font-size: 14px; font-weight: 600; }
+        .reviewer-date { font-size: 12px; color: #aaa; margin-left: auto; }
+        .review-stars { color: #f5a623; font-size: 12px; margin-bottom: 6px; }
+        .review-text { font-size: 13px; color: #555; line-height: 1.6; }
+
+        /* ===== LOGIN MODAL ===== */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55); z-index: 1000;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open { display: flex; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-box {
+            background: #fff; border-radius: 20px;
+            width: 440px; max-width: 95vw;
+            overflow: hidden; position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: boxIn 0.3s ease;
+        }
+        @keyframes boxIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* Tab switcher */
+        .modal-tabs { display: flex; }
+        .modal-tab {
+            flex: 1; padding: 18px;
+            text-align: center; font-weight: 700;
+            font-size: 14px; cursor: pointer;
+            border-bottom: 2px solid #f0f0f0;
+            color: #888; transition: all 0.2s;
+            letter-spacing: 0.5px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .modal-tab.active {
+            color: #ee4d2d; border-bottom-color: #ee4d2d;
+        }
+
+        .modal-body { padding: 28px; }
+
+        .modal-form { display: none; flex-direction: column; gap: 14px; }
+        .modal-form.active { display: flex; animation: fadeIn 0.25s ease; }
+
+        .modal-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; margin-bottom: 4px;
+        }
+        .modal-form p { font-size: 13px; color: #888; margin-bottom: 6px; }
+
+        .input-wrap { position: relative; }
+        .input-wrap i {
+            position: absolute; left: 14px; top: 50%;
+            transform: translateY(-50%); color: #bbb; font-size: 15px;
+        }
+        .input-wrap input {
+            width: 100%; padding: 13px 14px 13px 42px;
+            border: 1.5px solid #e8e8e8; border-radius: 10px;
+            font-size: 14px; outline: none; transition: border-color 0.2s;
+            font-family: 'DM Sans', sans-serif; color: #1a1a1a;
+        }
+        .input-wrap input:focus { border-color: #ee4d2d; }
+        .input-wrap input::placeholder { color: #bbb; }
+
+        .modal-submit {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #ee4d2d, #ff6b4a);
+            color: #fff; border: none; border-radius: 10px;
+            font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; margin-top: 4px;
+            box-shadow: 0 6px 20px rgba(238,77,45,0.3);
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        .modal-submit:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(238,77,45,0.4); }
+
+        .modal-divider {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12px; color: #bbb; margin: 4px 0;
+        }
+        .modal-divider::before, .modal-divider::after {
+            content: ''; flex: 1; height: 1px; background: #f0f0f0;
+        }
+
+        .social-btns { display: flex; gap: 10px; }
+        .btn-social {
+            flex: 1; padding: 11px; border: 1.5px solid #e8e8e8;
+            border-radius: 10px; background: #fff; cursor: pointer;
+            font-size: 13px; font-weight: 600; display: flex;
+            align-items: center; justify-content: center; gap: 8px;
+            transition: border-color 0.2s;
+            font-family: 'DM Sans', sans-serif; color: #444;
+        }
+        .btn-social:hover { border-color: #ee4d2d; color: #ee4d2d; }
+
+        .modal-close {
+            position: absolute; top: 14px; right: 16px;
+            background: none; border: none; font-size: 22px;
+            cursor: pointer; color: #bbb; transition: color 0.2s;
+            z-index: 2;
+        }
+        .modal-close:hover { color: #ee4d2d; }
+
+        /* Forgot password */
+        .forgot-link {
+            text-align: right; font-size: 12px;
+            color: #888; cursor: pointer; margin-top: -6px;
+        }
+        .forgot-link:hover { color: #ee4d2d; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .detail-grid { grid-template-columns: 1fr; gap: 30px; padding: 20px; }
+            .product-title { font-size: 1.5rem; }
+            .action-row { flex-direction: column; }
+            .breadcrumb { padding: 12px 4%; }
+            .detail-page { padding: 0 4% 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'">FASHION<span>HUB</span></div>
+    <ul class="nav-links">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="product.html">Sản phẩm</a></li>
+        <li><a href="collection.html">Bộ sưu tập</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="wishlist.html" class="nav-icon-btn">
+            <i class="fa-regular fa-heart"></i>
+            <span class="badge" id="wishlist-badge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge" id="cart-badge">0</span>
+        </a>
+        <div id="auth-nav-area">
+            <i class="fa-regular fa-user" id="login-btn"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="index.html">Trang chủ</a>
+    <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+    <a href="product.html">Sản phẩm</a>
+    <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+    <span id="breadcrumb-name">Chi tiết sản phẩm</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="detail-page">
+    <div id="product-detail-content"></div>
+
+    <!-- DESCRIPTION TABS (rendered after product loads) -->
+    <div class="tabs-section" id="tabs-section" style="display:none;">
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('desc')">Mô tả</button>
+            <button class="tab-btn" onclick="switchTab('specs')">Thông số</button>
+            <button class="tab-btn" onclick="switchTab('reviews')">Đánh giá (120)</button>
+        </div>
+
+        <div id="tab-desc" class="tab-content active">
+            <ul class="desc-list">
+                <li><i class="fa-solid fa-check"></i> Chất liệu 100% cotton co giãn 4 chiều, siêu mềm mại và thoáng khí</li>
+                <li><i class="fa-solid fa-check"></i> Thấm hút mồ hôi cực tốt, phù hợp mặc cả ngày</li>
+                <li><i class="fa-solid fa-check"></i> Thiết kế độc quyền của FashionHub, không trùng lặp thị trường</li>
+                <li><i class="fa-solid fa-check"></i> Màu sắc bền đẹp, không bị phai sau nhiều lần giặt</li>
+                <li><i class="fa-solid fa-check"></i> Cam kết đổi trả miễn phí trong vòng 7 ngày nếu có lỗi từ nhà sản xuất</li>
+            </ul>
+        </div>
+
+        <div id="tab-specs" class="tab-content">
+            <table style="width:100%; border-collapse:collapse; font-size:14px;">
+                <tr style="background:#f8f6f3;">
+                    <td style="padding:12px 16px; font-weight:700; width:35%;">Chất liệu</td>
+                    <td style="padding:12px 16px; color:#555;">100% Cotton</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px 16px; font-weight:700;">Xuất xứ</td>
+                    <td style="padding:12px 16px; color:#555;">Việt Nam</td>
+                </tr>
+                <tr style="background:#f8f6f3;">
+                    <td style="padding:12px 16px; font-weight:700;">Size có sẵn</td>
+                    <td style="padding:12px 16px; color:#555;">S, M, L, XL, XXL</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px 16px; font-weight:700;">Hướng dẫn giặt</td>
+                    <td style="padding:12px 16px; color:#555;">Giặt máy dưới 30°C, không sấy khô</td>
+                </tr>
+                <tr style="background:#f8f6f3;">
+                    <td style="padding:12px 16px; font-weight:700;">Phong cách</td>
+                    <td style="padding:12px 16px; color:#555;">Casual, Street, Daily wear</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="tab-reviews" class="tab-content">
+            <div class="review-summary">
+                <div class="review-big">
+                    <div class="num">4.8</div>
+                    <div class="stars-lg">★★★★★</div>
+                    <p>120 đánh giá</p>
+                </div>
+                <div class="rating-bars">
+                    <div class="bar-row">5★ <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div> 96</div>
+                    <div class="bar-row">4★ <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div> 18</div>
+                    <div class="bar-row">3★ <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div> 5</div>
+                    <div class="bar-row">2★ <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div> 1</div>
+                    <div class="bar-row">1★ <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div> 0</div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-row">
+                    <div class="reviewer-avatar">N</div>
+                    <div><div class="reviewer-name">Nguyễn Minh T.</div></div>
+                    <div class="reviewer-date">28/05/2026</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Sản phẩm chất lượng tốt, vải mềm mịn, mặc rất thoải mái. Đóng gói cẩn thận, giao hàng nhanh. Sẽ ủng hộ shop dài dài!</div>
+            </div>
+            <div class="review-card">
+                <div class="reviewer-row">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">T</div>
+                    <div><div class="reviewer-name">Trần Thu H.</div></div>
+                    <div class="reviewer-date">20/05/2026</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Đẹp hơn ảnh nhiều! Size chuẩn, mình mua M vừa vặn. Màu sắc tươi, không bị nhợt như mua online hay gặp.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SIZE GUIDE POPUP -->
+<div class="size-guide-popup" id="size-guide-popup">
+    <div class="size-guide-box">
+        <button class="close-popup" onclick="document.getElementById('size-guide-popup').classList.remove('open')">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3>Bảng hướng dẫn chọn size</h3>
+        <table class="size-table">
+            <thead>
+                <tr>
+                    <th>Size</th><th>Chiều cao</th><th>Cân nặng</th><th>Vòng ngực</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>S</td><td>155–163 cm</td><td>45–55 kg</td><td>80–86 cm</td></tr>
+                <tr><td>M</td><td>163–170 cm</td><td>55–65 kg</td><td>86–92 cm</td></tr>
+                <tr><td>L</td><td>170–175 cm</td><td>65–75 kg</td><td>92–98 cm</td></tr>
+                <tr><td>XL</td><td>175–180 cm</td><td>75–85 kg</td><td>98–104 cm</td></tr>
+                <tr><td>XXL</td><td>180+ cm</td><td>85+ kg</td><td>104+ cm</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal-overlay" onclick="AuthModal.closeOnBg(event)">
+    <div class="auth-box">
+        <button class="auth-close" onclick="AuthModal.close()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="auth-header">
+            <button class="auth-tab active" id="auth-tab-login" onclick="AuthModal.switchTab('login')">Đăng nhập</button>
+            <button class="auth-tab" id="auth-tab-register" onclick="AuthModal.switchTab('register')">Đăng ký</button>
+            <div class="auth-tab-slider" id="auth-tab-slider"></div>
+        </div>
+        <div class="auth-body">
+            <div class="auth-msg" id="auth-msg"><i class="fa-solid fa-circle-info"></i><span id="auth-msg-text"></span></div>
+            <form class="auth-form active" id="auth-form-login" onsubmit="AuthModal.login(event)" novalidate>
+                <div class="auth-greeting">
+                    <h2>Chào mừng trở lại 👋</h2>
+                    <p>Đăng nhập để tiếp tục mua sắm</p>
+                </div>
+                <div class="auth-field">
+                    <input type="email" id="auth-login-email" placeholder="Email của bạn" required>
+                    <i class="fa-regular fa-envelope field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="password" id="auth-login-pass" placeholder="Mật khẩu" required>
+                    <i class="fa-solid fa-lock field-icon"></i>
+                    <i class="fa-regular fa-eye eye-toggle" onclick="AuthModal.togglePass('auth-login-pass', this)"></i>
+                </div>
+                <button type="submit" class="auth-submit" id="btn-login-submit">ĐĂNG NHẬP</button>
+                <div class="auth-switch">Chưa có tài khoản? <span onclick="AuthModal.switchTab('register')">Đăng ký ngay</span></div>
+            </form>
+            <form class="auth-form" id="auth-form-register" onsubmit="AuthModal.register(event)" novalidate>
+                <div class="auth-greeting">
+                    <h2>Tạo tài khoản mới ✨</h2>
+                    <p>Đăng ký để nhận ưu đãi dành riêng</p>
+                </div>
+                <div class="auth-field">
+                    <input type="text" id="auth-reg-name" placeholder="Họ và tên" required>
+                    <i class="fa-regular fa-user field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="email" id="auth-reg-email" placeholder="Email" required>
+                    <i class="fa-regular fa-envelope field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="tel" id="auth-reg-phone" placeholder="Số điện thoại (tuỳ chọn)">
+                    <i class="fa-solid fa-phone field-icon"></i>
+                </div>
+                <div class="auth-field">
+                    <input type="password" id="auth-reg-pass" placeholder="Mật khẩu (tối thiểu 6 ký tự)" required minlength="6">
+                    <i class="fa-solid fa-lock field-icon"></i>
+                    <i class="fa-regular fa-eye eye-toggle" onclick="AuthModal.togglePass('auth-reg-pass', this)"></i>
+                </div>
+                <button type="submit" class="auth-submit" id="btn-register-submit">TẠO TÀI KHOẢN</button>
+                <div class="auth-switch">Đã có tài khoản? <span onclick="AuthModal.switchTab('login')">Đăng nhập</span></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="./data.js"></script>
+<script src="./user-data.js"></script>
+<script src="./notify.js"></script>
+<script src="./auth-admin.js"></script>
+<script src="./auth-modal.js"></script>
+<script src="./inventory-store.js"></script>
+<script src="./product-image-zoom.js"></script>
+<script>
+let detailStock = { bySize: {}, totalStock: 0, sizeList: [] };
+
+// ===== KHỞI TẠO =====
+window.onload = async function() {
+    await UserData.bootstrap();
+    loadProduct();
+};
+
+async function loadProduct() {
+    const productId = sessionStorage.getItem('selectedProductId');
+    const product = await Catalog.getById(productId);
+    const content = document.getElementById('product-detail-content');
+
+    if (!product) {
+        content.innerHTML = `<div style="text-align:center;padding:80px 0;"><i class="fa-solid fa-box-open" style="font-size:48px;color:#ddd;"></i><p style="margin-top:20px;color:#888;">Không tìm thấy sản phẩm</p><a href="product.html" style="display:inline-block;margin-top:16px;padding:10px 28px;background:#ee4d2d;color:#fff;border-radius:8px;text-decoration:none;">Xem sản phẩm khác</a></div>`;
+        return;
+    }
+
+    // Cập nhật breadcrumb
+    document.getElementById('breadcrumb-name').textContent = product.name;
+    document.title = product.name + ' | FashionHub';
+
+    // Tính giá gốc (giả lập giảm giá 15%)
+    const originalPrice = Math.round(product.price * 1.15 / 1000) * 1000;
+    const discount = Math.round((1 - product.price / originalPrice) * 100);
+
+    const stars = Array(5).fill(0).map((_, i) =>
+        `<i class="${i < product.rating ? 'fa-solid' : 'fa-regular'} fa-star"></i>`
+    ).join('');
+
+    const inv = await InventoryStore.resolve(product.id, product.category);
+    detailStock = inv;
+    selectedSize = InventoryStore.pickDefaultSize(inv.bySize, inv.sizeList);
+    const sizeButtonsHtml = InventoryStore.buildSizeButtonsHtml(inv.bySize, inv.sizeList);
+
+    content.innerHTML = `
+    <div class="detail-grid">
+        <!-- LEFT: ẢNH -->
+        <div class="detail-img-section">
+            <div class="main-img-wrapper main-img-wrapper--zoomable" role="button" tabindex="0" aria-label="Phóng to ảnh sản phẩm">
+                ${product.isNew ? '<div class="img-badge">MỚI</div>' : ''}
+                <img src="${product.img}" alt="${product.name}" id="main-product-img"
+                     onerror="this.src='https://via.placeholder.com/500x625?text=FashionHub'">
+                <span class="img-zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Nhấn để phóng to</span>
+            </div>
+            <div class="thumb-strip">
+                <div class="thumb active" onclick="changeImg(this, '${product.img}')">
+                    <img src="${product.img}" alt="">
+                </div>
+                <div class="thumb" onclick="changeImg(this, '${product.img}')">
+                    <img src="${product.img}" alt="" style="filter:brightness(1.1);">
+                </div>
+                <div class="thumb" onclick="changeImg(this, '${product.img}')">
+                    <img src="${product.img}" alt="" style="filter:saturate(1.3);">
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: THÔNG TIN -->
+        <div class="detail-info">
+            <div class="product-tag">${getCategoryLabel(product.category)}</div>
+            <h1 class="product-title">${product.name}</h1>
+
+            <div class="rating-row">
+                <div class="stars">${stars}</div>
+                <span class="rating-count">${product.rating}.0</span>
+                <span class="sold-count">Đã bán 1.5k+</span>
+            </div>
+
+            <div class="price-section">
+                <div>
+                    <span class="price-main">${product.price.toLocaleString('vi-VN')}đ</span>
+                    <span class="price-original">${originalPrice.toLocaleString('vi-VN')}đ</span>
+                </div>
+                <span class="price-save">-${discount}% HÔM NAY</span>
+            </div>
+
+            <!-- SIZE SELECTOR -->
+            <div>
+                <div class="section-label">
+                    Chọn kích cỡ
+                    <span class="size-guide-link" onclick="document.getElementById('size-guide-popup').classList.add('open')">
+                        <i class="fa-solid fa-ruler"></i> Hướng dẫn chọn size
+                    </span>
+                </div>
+                <div class="sizes-grid" id="sizes-grid">${sizeButtonsHtml}</div>
+                <p id="size-hint" style="font-size:12px;color:#ee4d2d;margin-top:8px;display:none;">
+                    <i class="fa-solid fa-circle-exclamation"></i> Vui lòng chọn kích cỡ
+                </p>
+            </div>
+
+            <!-- SỐ LƯỢNG -->
+            <div class="qty-row">
+                <span class="qty-label">Số lượng</span>
+                <div class="qty-control">
+                    <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                    <input type="number" class="qty-num" id="qty-input" value="1" min="1" max="99" readonly>
+                    <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+                <span id="stock-remaining" style="font-size:13px;color:#aaa;">Đang tải tồn kho...</span>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="action-row">
+                <button class="btn-cart" onclick="addToCart(${product.id})">
+                    <i class="fa-solid fa-cart-plus"></i> THÊM VÀO GIỎ
+                </button>
+                <button class="btn-buynow" onclick="buyNow(${product.id})">
+                    <i class="fa-solid fa-bolt"></i> MUA NGAY
+                </button>
+            </div>
+
+            <!-- TRUST BADGES -->
+            <div class="trust-badges">
+                <div class="badge-item">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Đổi trả 7 ngày</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Giao hàng nhanh</span>
+                </div>
+                <div class="badge-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Bảo hành chính hãng</span>
+                </div>
+            </div>
+        </div>
+    </div>`;
+
+    document.getElementById('tabs-section').style.display = 'block';
+
+    document.querySelectorAll('#sizes-grid .size-btn').forEach(btn => {
+        if (btn.textContent.trim() === selectedSize && !btn.disabled) {
+            btn.classList.add('active');
+        }
+    });
+    updateStockLabel();
+}
+
+function updateStockLabel() {
+    const el = document.getElementById('stock-remaining');
+    if (!el) return;
+    const sizeQty = Number(detailStock.bySize[selectedSize]) || 0;
+    const total = detailStock.totalStock;
+    el.classList.remove('low', 'out');
+    if (sizeQty <= 0) {
+        el.textContent = `Size ${selectedSize} hết hàng · Tổng kho: ${total} cái`;
+        el.classList.add('out');
+    } else if (sizeQty <= 10) {
+        el.textContent = `Còn ${sizeQty} size ${selectedSize} · Tổng kho: ${total} cái`;
+        el.classList.add('low');
+    } else {
+        el.textContent = `Còn ${sizeQty} size ${selectedSize} · Tổng kho: ${total} cái`;
+    }
+    const qtyInput = document.getElementById('qty-input');
+    if (qtyInput) {
+        const maxQ = Math.min(99, Math.max(1, sizeQty));
+        qtyInput.max = maxQ;
+        if (parseInt(qtyInput.value, 10) > maxQ) qtyInput.value = maxQ;
+    }
+}
+
+function getCategoryLabel(cat) {
+    return { shirt: 'ÁO', pants: 'QUẦN', access: 'PHỤ KIỆN' }[cat] || cat.toUpperCase();
+}
+
+// ===== SIZE =====
+let selectedSize = 'M';
+
+function selectSize(btn) {
+    if (btn.disabled) return;
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSize = btn.textContent.trim();
+    document.getElementById('size-hint').style.display = 'none';
+    updateStockLabel();
+}
+
+// ===== QUANTITY =====
+function changeQty(delta) {
+    const input = document.getElementById('qty-input');
+    const maxQ = parseInt(input.max, 10) || 99;
+    let val = parseInt(input.value, 10) + delta;
+    if (val < 1) val = 1;
+    if (val > maxQ) val = maxQ;
+    input.value = val;
+}
+
+// ===== THUMBNAIL =====
+function changeImg(thumb, src) {
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+    document.getElementById('main-product-img').src = src;
+}
+
+// ===== TABS =====
+function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', ['desc','specs','reviews'][i] === name);
+    });
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ===== CART =====
+async function addToCart(id) {
+    if (!selectedSize) {
+        document.getElementById('size-hint').style.display = 'block';
+        return;
+    }
+    const sizeQty = Number(detailStock.bySize[selectedSize]) || 0;
+    if (sizeQty <= 0) {
+        Notify.error(`Size ${selectedSize} đã hết hàng`);
+        return;
+    }
+    const qty = parseInt(document.getElementById('qty-input').value, 10) || 1;
+    if (!(await UserData.addToCart(id, { quantity: qty, size: selectedSize }))) return;
+    updateBadges();
+    Notify.success(`Đã thêm vào giỏ hàng (Size ${selectedSize})`);
+}
+
+function buyNow(id) {
+    if (!selectedSize) {
+        document.getElementById('size-hint').style.display = 'block';
+        document.getElementById('sizes-grid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
+    addToCart(id);
+    setTimeout(() => window.location.href = 'cart.html', 400);
+}
+
+// ===== BADGES =====
+function updateBadges() {
+    UserData.refreshUI();
+}
+
+</script>
+</body>
+</html>
